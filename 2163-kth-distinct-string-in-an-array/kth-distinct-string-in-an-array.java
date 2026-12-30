@@ -1,19 +1,21 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        List<String> list = new ArrayList<>();
-        Map<String,Integer> map = new LinkedHashMap<>();
+        Map<String, Integer> map = new HashMap<>();
 
-        for(String s:arr){
-            map.put(s,map.getOrDefault(s,0)+1);
+        for (String s : arr) {
+            map.put(s, map.getOrDefault(s, 0) + 1);
         }
-        for(String s:map.keySet()){
-            if(map.get(s)==1){
-                list.add(s);
+
+        for (String s : arr) {
+            if (map.get(s) == 1) {
+                k--;
+
+                if (k == 0) {
+                    return s;
+                }
             }
         }
-        if(list.size()<k){
-            return "";
-        }
-        return list.get(k-1);
+
+        return "";
     }
 }
